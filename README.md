@@ -62,8 +62,5 @@ The dataset contains only public match statistics of professional players. Playe
 ## Tools
 Python 3.14 · pandas · scikit-learn · matplotlib · seaborn · Jupyter
 
-## AI Assistance
-Claude (Anthropic) was used as a learning assistant: it explained concepts, suggested code and reviewed the work. All steps were run, checked and documented by the author (see `LEARNING.md`).
-
 ## Author
 [Yosef-ALmutiri](https://github.com/Yosef-ALmutiri)
