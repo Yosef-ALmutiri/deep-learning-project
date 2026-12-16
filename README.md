@@ -30,19 +30,21 @@ deep-learning-project/
 ## Results
 | Model | CV Macro F1 (5-fold) | Test Accuracy | Test Macro F1 |
 |---|---|---|---|
-| Random Forest | 0.898 ± 0.012 | 0.85 | 0.87 |
-| MLP (Neural Network) | 0.893 ± 0.019 | 0.88 | 0.89 |
+| Random Forest | 0.908 ± 0.014 | 0.86 | 0.88 |
+| MLP (Neural Network) | 0.897 ± 0.012 | 0.88 | 0.90 |
 
 Baseline (always predicting the most common class, DF): 39% validation accuracy.
+
+The results are reproducible: running all notebooks on two different computers (Windows and Linux) gave identical numbers.
 
 ![Confusion matrix of the Random Forest on the test set](images/confusion_rf_test.png)
 
 ![Top 10 most important features](images/feature_importance.png)
 
 ## Key Findings
-- **Clearances are the strongest clue.** Clearances per 90 is the most important feature (0.17), followed by touches in the player's own and the opponent's penalty area, which act as rough indicators of where the player plays.
-- **The errors are logical.** 34 of the 35 test errors were between neighboring positions (DF↔MF or MF↔FW), and no goalkeeper was misclassified. On the validation set, 19 of the 27 errors were players registered in two positions.
-- **The two models are tied.** Their cross-validation difference is smaller than the normal variation between folds. The Random Forest was chosen because it is easier to interpret and more stable, while the MLP scored slightly higher on the test set (0.89 vs 0.87 macro F1).
+- **Clearances are the strongest clue.** Clearances per 90 is the most important feature (0.18), followed by touches in the player's own penalty area, shots, and touches in the opponent's penalty area.
+- **The errors are logical.** 28 of the 32 test errors were between neighboring positions (DF↔MF or MF↔FW), and no goalkeeper was misclassified. On the validation set, 19 of the 28 errors were players registered in two positions, and in all 19 the model predicted their second position.
+- **The two models are tied.** The Random Forest scored slightly higher in cross-validation, and the MLP scored slightly higher on the test set (0.90 vs 0.88 macro F1). The Random Forest was chosen because it is easier to interpret and does not need feature scaling.
 
 ## How to Run
 ```bash
